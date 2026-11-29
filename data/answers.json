@@ -1,11 +1,12 @@
-{
-  "Name a Fortnite skin": [
-    "Midas",
-    "Peely",
-    "Renegade Raider"
-  ],
-  "Name a Fortnite location": [
-    "Tilted Towers",
-    "Pleasant Park"
-  ]
-}
+[
+  {
+    "q": "Name a Fortnite skin",
+    "t": [
+      "jonesy,peely,fishstick",
+      "raven,drift,omega",
+      "john wick,ghoul trooper",
+      "love ranger,royale bomber",
+      "recon expert,rox,havoc"
+    ]
+  }
+]
