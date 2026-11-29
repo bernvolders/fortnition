@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fortnition</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg1:#2a0f6b;--bg2:#0b3a9e;--card:#ffffffee;--tx:#14102b;--mu:#5b5680;--ac:#ffd100;--bd:#cfc8ee;--inp:#f3f0ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#12073a;--bg2:#06173f;--card:#1a1245ee;--tx:#f2eeff;--mu:#a9a2d6;--bd:#3a2f7a;--inp:#0e0a2c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#12073a;--bg2:#06173f;--card:#1a1245ee;--tx:#f2eeff;--mu:#a9a2d6;--bd:#3a2f7a;--inp:#0e0a2c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:560px;padding:22px 16px 44px}
+.logo{font:italic 900 40px/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--ac);text-shadow:3px 3px 0 #000;transform:skewX(-6deg);margin:0}
+.sub{color:#e6e0ff;margin:8px 0 16px;font-size:14px}
+.card{background:var(--card);border-radius:6px;padding:18px;margin-bottom:14px;box-shadow:5px 5px 0 #0008;border-left:6px solid var(--ac)}
+.q{font:italic 800 23px/1.2 Impact,"Arial Black",sans-serif;text-transform:uppercase;margin:6px 0 14px}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;font-weight:700}
+main>.meta{color:#e6e0ff}
+.bar{height:8px;background:var(--bd);margin:8px 0 4px;transform:skewX(-20deg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:100%;transition:width 25s linear}
+input{width:100%;font-size:18px;padding:14px;border:2px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:4px}
+button{font:italic 900 17px Impact,"Arial Black",sans-serif;text-transform:uppercase;padding:14px 18px;border:0;background:var(--ac);color:#14102b;cursor:pointer;width:100%;margin-top:10px;transform:skewX(-6deg);box-shadow:4px 4px 0 #000}
+button:active{transform:skewX(-6deg) translate(2px,2px);box-shadow:2px 2px 0 #000}
+button.g{background:#fff;color:#14102b}
+.res{font:italic 900 24px Impact,"Arial Black",sans-serif;text-transform:uppercase}
+.t0{color:#8c93a3}.t1{color:#2fa84f}.t2{color:#1e7cff}.t3{color:#a23cff}.t4{color:#e08a00}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.row:last-child{border:0}
+.depth{font:italic 900 58px Impact,"Arial Black",sans-serif;color:var(--ac);text-shadow:3px 3px 0 #000;text-align:center;margin:6px 0}
+h3{margin:0 0 6px;font-size:14px}
+small{color:var(--mu)}
+.nav{margin-bottom:12px}.nav button{display:inline-block;width:auto;font-size:12px;padding:8px 10px;margin:0 6px 6px 0;box-shadow:2px 2px 0 #000}.nav button.on{background:#fff}
+.pk{display:block}.dym{min-height:20px;margin:-6px 0 8px;font-weight:700;color:var(--tx)}.dym a{color:var(--mu);font-weight:400;margin-left:8px;cursor:pointer;text-decoration:underline}p.fq{margin:6px 0}
+</style></head><body><main><div id="nav" class="nav"></div><div id="app"></div></main>
+<script>
+const TIERS=[["Common",10],["Uncommon",30],["Rare",60],["Epic",85],["Legendary",100]];
+// 5 strings per prompt (tier 0..4); comma = names, "/" = aliases. Niche/old = rarer.
+const P=[
+{q:"Name a weapon in Fortnite",t:[
+"scar,pump shotgun/pump,assault rifle/ar,sniper rifle/sniper,rpg,tactical shotgun,pickaxe/harvesting tool",
+"smg,rocket launcher,revolver,pistol,grenade launcher,minigun,heavy shotgun,bolt-action sniper,dmr,machine smg,combat smg,sidearm pistol",
+"burst assault rifle,drum gun,heavy sniper,boom bow,hand cannon,suppressed pistol,infinity blade,hunting rifle,primal flame bow,shockwave bow,unstable bow,darth vader's lightsaber,combat assault rifle,combat pistol",
+"crossbow,quad launcher,guided missile,boogie bomb,clinger,tactical pistol,flint-knock pistol,stink bomb,proximity grenade launcher,red-eye assault rifle,maven auto shotgun,holo twister assault rifle,fury assault rifle,veiled precision smg,surgefire smg,sentinel pump,twinfire auto shotgun,oni shotgun,arc-lightning gun,twin hammer shotguns,vengeful sniper rifle,chains of hades,mandalorian ex-caliber rifle,boom bolt,sideways minigun,ceiling zapper",
+"rusty can,bandage bazooka,impulse grenade,air strike,remote explosives,shadow bomb,dual pistols,thermal scoped assault rifle,scoped assault rifle,famas,evochrome ar,kit's shockwave launcher"]},
+{q:"Name a location on a Fortnite map",t:[
+"tilted towers,pleasant park,retail row,salty springs,dusty depot/dusty divot,lazy lake,loot lake,the citadel,the fortress",
+"anarchy acres,flush factory,lucky landing,wailing woods,snobby shores,greasy grove,junk junction,haunted hills,seaport city,wonkeeland",
+"fatal fields,moisty mire,lonely lodge,shifty shafts,risky reels,paradise palms,polar peak,frosty flights,coney crossroads,condo canyon,the daily bugle,reality falls,flooded frogs,shogun's solitude,breakwater bay,brutal bastion",
+"tomato town,tomato temple,mega mall,the authority,sweaty sands,slurpy swamp,lazy links,craggy cliffs,happy hamlet,rave cave,groovy grove,cappy cabin,shroom station,leafy reef,shelly shoals,fungi farm,logjam lumberyard,command cavern,shattered slabs,faulty splits,lonely labs,anvil square,slappy shores,fishy floe,whiffy wharf,magic mosses,demon's dojo,pumped power,twinkle terrace,lost lake,brutal boxcars,nightshift forest,foxy floodgate,shining span,canyon crossing,masked meadows,hopeful heights,the great turtle",
+"pressure plant,viking village,neo tilted,lockie's lighthouse,steamy stacks,catty corner,holly hedges,sanctuary,burd,warrior's watch"]},
+{q:"Name a Fortnite skin",t:[
+"jonesy,peely,fishstick,default skin,renegade raider,skull trooper,black knight",
+"raven,drift,omega,midas,catalyst,brite bomber,cuddle team leader,tarana,blackheart,meowscles,agent jonesy,bunker jonesy",
+"john wick,ghoul trooper,travis scott,lynx,sparkle specialist,dark voyager,rust lord,bunny brawler,chrome punk,beach bomber,rustler,bushranger,panther,bao bros",
+"love ranger,royale bomber,whiteout,merry marauder,peely bone,rick sanchez,visitor,zoey,herald,castaway jonesy,relaxed fit jonesy",
+"recon expert,rox,havoc,tricera ops,elite agent,fishstick bandit,the reaper,blue squire"]},
+{q:"Name an item that restores health or shield",t:[
+"med kit/medkit,bandages/bandage,shield potion,small shield potion/mini shield",
+"chug jug,slurp juice,chug splash,apple,mushroom/shroom,coconut",
+"cozy campfire,campfire,banana,med mist,slurp barrel,peppers/pepper",
+"shield keg,bandage bazooka,fizz,slurpshroom,spicy pepper",
+"slurp truck,hop rock,lucky horseshoe,fire flies/fireflies,gold bar,jelly"]},
+{q:"Name an emote or dance in Fortnite",t:[
+"floss,default dance,orange justice,take the l,dab,hype,flapper",
+"boneless,swipe it,the robot/robot,squat kick,electro shuffle,fresh,last forever,phone it in",
+"infinite dab,tidy,whip it,zany,out west,hot marat,pump it up,rage quit,headbanger",
+"wiggle,tai chi,deep dab,rawr,shaolin,the worm/worm,spaghetti,guggimon",
+"signature shuffle,ride the pony,pull up,dream feet,take your time,breakin"]},
+{q:"Name a vehicle or mobility item in Fortnite",t:[
+"shopping cart,quad crasher,atk,baller,hoverboard,launch pad,bounce pad,helicopter/choppa",
+"driftboard,whiplash,x-4 stormwing/stormwing,rift-to-go/rift to go,zipline,grappler,rocket ride",
+"biplane,brute/mech,rocket,hamster ball,plane,ice cream truck,pizza pit",
+"slipstream,nitro drifter,octane,mudflap,prevalent,outlaw,motorboat",
+"trike,bear/tonk,tank,mount,hot rod,rift"]},
+{q:"Name a character from a Fortnite collab",t:[
+"spider-man/spiderman,iron man,thanos,darth vader,batman,goku,master chief,john wick",
+"wolverine,deadpool,naruto,harley quinn,aquaman,groot,thor,ariana grande",
+"kratos,geralt,sonic,lara croft,chun-li,aloy,neymar,ezio",
+"the mandalorian,leon kennedy,kitana,ripley,sarah connor,eivor,peter griffin",
+"ronin,solid snake,zenyatta,ahsoka,dante,zelda,juice wrld,nezuko"]},
+{q:"Name a lobby music track in Fortnite",t:[
+"default lobby,og default,drop in,saxy groove",
+"storm king,cube theme,phone it in,star power,make it rain,freestylin',freestylin,beach blast,og trap,rift tour",
+"banger,rainy days,after zero,shark ride,flake this,in btwn,skyfire,space chimp,chewer's choice,wild,sky surfer",
+"axe 2 grind,queen's anthem,electric altitude,twist,butter barn hoedown,winterfest wish",
+"haven's opus,dream runner,falling stars,the hunting ground,you're all mine,welcome to the split show,the device,operation sky fire"]},
+{q:"Name something you can build or place",t:[
+"wall,floor,ramp,stairs,roof,pyramid,cone",
+"window,door,archway,launch pad,bounce pad,spike trap,damage trap,campfire/cozy campfire",
+"wood,stone,metal,ceiling zapper,bouncer,decoy,port-a-fort,port a fort",
+"port-a-bunker,portable fort,tunnel,tent,rift,floor trap,wall dynamo",
+"shockwave trap,cozy fire,minigun turret,hop rock,bush"]},
+{q:"Name a weapon that arrived or returned in Fortnite in 2020",t:[
+"drum gun,heavy sniper rifle/heavy sniper,minigun,suppressed pistol,suppressed assault rifle",
+"boom bow,remote explosives,suppressed smg,suppressed sniper rifle/suppressed sniper,tactical ar,grappler",
+"molotov,shockwave launcher,makeshift bow,mechanical bow,makeshift rifle,makeshift shotgun,scoped ar,primal shotgun",
+"mechanical explosive bow,mechanical shockwave bow,primal assault rifle,primal flame bow,primal stink bow,slug-fire shotgun/slug shotgun,dragon's breath sniper",
+"brutus' minigun,meowscles' peow peow rifle,midas' drum gun,heavy assault rifle"]},
+{q:"Name a Mythic weapon in Fortnite",t:[
+"lightsaber,darth vader's lightsaber",
+"brutus' minigun,midas' drum gun,meowscles' peow peow rifle",
+"evochrome ar,kit's shockwave launcher,chains of hades",
+"mk-alpha assault rifle/mk-alpha,boss minigun",
+""]},
+{q:"Name a bow or crossbow in Fortnite",t:[
+"boom bow,crossbow",
+"explosive bow,makeshift bow",
+"mechanical bow,primal flame bow,primal stink bow,shockwave bow,unstable bow",
+"mechanical explosive bow,mechanical shockwave bow",
+""]},
+{q:"Name a Fortnite location from Chapter 6 or 7",t:[
+"seaport city,flooded frogs,shogun's solitude,the great turtle",
+"wonkeeland,demon's dojo,canyon crossing,lost lake,twinkle terrace",
+"whiffy wharf,magic mosses,pumped power,brutal boxcars,masked meadows,hopeful heights,burd,warrior's watch",
+"nightshift forest,foxy floodgate,shining span",
+""]},
+{q:"Name a Fortnite location from Chapter 3",t:[
+"the daily bugle,coney crossroads,condo canyon,reality falls",
+"rave cave,the fortress,command cavern,shifty shafts,logjam lumberyard",
+"groovy grove,cappy cabin,shroom station,leafy reef",
+"shelly shoals,fungi farm,the scratch pad,fort jonesy,lustrous lagoon,rocky reels,flutter barn,the joneses",
+""]},
+{q:"Name a shotgun in Fortnite",t:[
+"pump shotgun/pump,tactical shotgun",
+"heavy shotgun,combat shotgun,double barrel shotgun/double barrel,auto shotgun",
+"drum shotgun,makeshift shotgun,primal shotgun,slug-fire shotgun/slug shotgun,lever action shotgun,ranger shotgun",
+"oni shotgun,sentinel pump,twinfire auto shotgun,maven auto shotgun,twin hammer shotguns,sideways shotgun",
+""]},
+{q:"Name an SMG in Fortnite",t:[
+"smg,submachine gun,tactical smg",
+"suppressed smg,combat smg,machine smg,rapid fire smg",
+"compact smg,primal smg,burst smg",
+"veiled precision smg,surgefire smg",
+""]},
+{q:"Name a grenade or throwable in Fortnite",t:[
+"grenade,boogie bomb,stink bomb",
+"impulse grenade,clinger,remote explosives/c4,shockwave grenade,molotov",
+"chiller grenade,gas grenade,sticky grenade",
+"shadow bomb,dynamite",
+"rusty can"]}
+];
+
+// ---- extra hand-written prompts (g: w weapon, m map, x collab, c cosmetic, i items/world) ----
+const TG=["w","m","c","i","c","i","x","c","i","w","w","w","m","m","w","w","w"];
+const H=(g,q,t)=>{TG.push(g);P.push({q,t})};
+H("w","Name an assault rifle in Fortnite",["scar,assault rifle/ar,burst assault rifle","tactical ar,suppressed assault rifle,scoped assault rifle,heavy assault rifle","thermal scoped assault rifle,combat assault rifle,primal assault rifle,makeshift rifle","holo twister assault rifle,fury assault rifle,red-eye assault rifle,mk-alpha assault rifle,evochrome ar",""]);
+H("w","Name a sniper rifle in Fortnite",["sniper rifle/sniper,bolt-action sniper","heavy sniper,hunting rifle,suppressed sniper","dragon's breath sniper,boom sniper","vengeful sniper rifle",""]);
+H("w","Name a pistol in Fortnite",["pistol,revolver,suppressed pistol","hand cannon,dual pistols,tactical pistol,sidearm pistol","flint-knock pistol,combat pistol,ranger pistol","",""]);
+H("w","Name an explosive launcher or throwable weapon in Fortnite",["rocket launcher,grenade launcher","guided missile,quad launcher,remote explosives,proximity grenade launcher","shockwave launcher,boom bolt,bandage bazooka","kit's shockwave launcher",""]);
+H("w","Name a melee weapon in Fortnite",["pickaxe","infinity blade,lightsaber","darth vader's lightsaber,chains of hades","kinetic blade",""]);
+H("w","Name a weapon from Chapter 2",["scar,pump shotgun,tactical shotgun,smg","bandage bazooka,drum gun,heavy sniper,minigun,boom bow","suppressed assault rifle,suppressed smg,suppressed pistol,suppressed sniper,tactical ar,grappler,remote explosives,molotov,shockwave launcher,makeshift bow,mechanical bow","mechanical explosive bow,mechanical shockwave bow,primal shotgun,primal assault rifle","brutus' minigun,midas' drum gun,meowscles' peow peow rifle"]);
+H("w","Name a weapon from Chapter 4",["scar,rocket launcher","dmr,machine smg","primal flame bow,primal stink bow,shockwave bow,unstable bow","red-eye assault rifle,maven auto shotgun,mandalorian ex-caliber rifle",""]);
+H("w","Name a weapon from Chapter 6",["","","fury assault rifle,surgefire smg,oni shotgun","holo twister assault rifle,veiled precision smg,sentinel pump,twinfire auto shotgun","kit's shockwave launcher"]);
+H("w","Name a weapon from Chapter 7",["","","arc-lightning gun","twin hammer shotguns,vengeful sniper rifle",""]);
+H("w","Name a weapon from OG Season 1",["assault rifle,rocket launcher","grenade launcher,burst assault rifle","bolt-action sniper,scoped assault rifle","",""]);
+H("m","Name a Chapter 1 location",["tilted towers,pleasant park,retail row,salty springs,dusty depot,loot lake","lucky landing,greasy grove,fatal fields,wailing woods,lonely lodge,junk junction,snobby shores,anarchy acres,flush factory,haunted hills","moisty mire,tomato town,lazy links,paradise palms,risky reels,shifty shafts,pressure plant,frosty flights,happy hamlet,dusty divot","the block","" ]);
+H("m","Name a Chapter 2 location",["sweaty sands,holly hedges,slurpy swamp,pleasant park,salty springs,retail row,craggy cliffs,lazy lake,pressure plant,lonely lodge","mighty monument,misty meadows,weeping woods,steamy stacks,dirty docks,frenzy farm,sunny steps,catty corner","rickety rig,believer beach,coral cove,the agency,hunter's haven,the yacht","the grotto,stark industries",""]);
+H("m","Name a Chapter 4 location",["the citadel,breakwater bay,brutal bastion","shattered slabs,faulty splits,lonely labs,anvil square,slappy shores,fishy floe","sleepy sound","warden's watch",""]);
+H("x","Name a Marvel character in Fortnite",["spider-man/spiderman,iron man,thor,hulk,thanos,black panther,captain america","wolverine,deadpool,groot,venom,doctor strange,storm,black widow","miles morales,gwenpool,she-hulk,mystique,punisher,moon knight,star-lord","",""]);
+H("x","Name a DC character in Fortnite",["batman,superman,joker,harley quinn,aquaman,catwoman,flash,green arrow","raven,starfire,beast boy,cyborg,robin,nightwing,poison ivy","batgirl,lobo,zatanna,deathstroke,wonder woman","",""]);
+H("x","Name a Star Wars character in Fortnite",["darth vader,luke skywalker,rey,kylo ren,han solo,stormtrooper,the mandalorian/din djarin,yoda","obi-wan kenobi,anakin skywalker,boba fett,princess leia/leia,grogu,ahsoka,chewbacca","darth maul,darth sidious,mace windu,c-3po,bb-8,jango fett","",""]);
+H("x","Name an anime character in Fortnite",["goku,vegeta,naruto,sasuke,kakashi","itachi,jiraiya,sakura,gohan,bulma,trunks","beerus,frieza,hinata","",""]);
+H("x","Name a video game character in Fortnite",["master chief,kratos,sonic,lara croft","aloy,geralt,ezio,ryu,chun-li","solid snake,leon kennedy,kitana","",""]);
+H("x","Name a musician with a Fortnite skin or Icon item",["travis scott,ariana grande,marshmello,eminem","juice wrld,snoop dogg,ice spice,metallica,billie eilish","the weeknd,lil nas x,bad bunny","",""]);
+H("x","Name an athlete with a Fortnite skin",["neymar,neymar jr,lebron james","naomi osaka,odell beckham jr","","",""]);
+H("x","Name a movie or TV character in Fortnite",["john wick,predator,rick sanchez,homer simpson","ripley/ellen ripley,sarah connor,t-800/terminator,peter griffin","","",""]);
+H("x","Name a Dragon Ball character in Fortnite",["goku,vegeta","bulma,gohan","beerus,frieza","",""]);
+H("x","Name an Icon Series creator in Fortnite",["ninja,loserfruit","lachlan,thegrefg,ali-a","valkyrae,sypherpk,nick eh 30","",""]);
+H("i","Name an item rarity in Fortnite",["common,uncommon,rare","epic,legendary","mythic","exotic",""]);
+H("i","Name a cosmetic Series in Fortnite",["icon series,marvel series,dc series","star wars series,gaming legends series,lava series,frozen series","dark series,slurp series","shadow series",""]);
+H("c","Name a Fortnite pickaxe",["default pickaxe,reaper,raider's revenge","candy axe,minty axe/minty pickaxe,axecalibur","sleigh slayer,ac/dc","boneshredder",""]);
+H("c","Name a Fortnite glider",["umbrella,victory umbrella,default glider","","","",""]);
+H("i","Name a Fortnite game mode",["battle royale,zero build,creative,save the world","lego fortnite,rocket racing,fortnite festival,team rumble,ranked","blitz,playground,arena,reload","",""]);
+H("i","Name a Fortnite live event",["travis scott astronomical/astronomical,marshmello concert,the device,the end","the final showdown,collision,fracture,big bang,rift tour","operation sky fire,remix the finale","",""]);
+H("i","Name a resource or currency in Fortnite",["wood,stone,metal,v-bucks","gold bars/bars,xp,materials","","",""]);
+H("i","Name an animal in Fortnite",["chicken,boar,wolf,frog,llama","raptor,crab","","",""]);
+H("i","Name a boss or henchman in Fortnite",["midas,brutus,meowscles","skye,jules,the herald/herald","blackheart","",""]);
+H("i","Name a health-only item in Fortnite",["bandages/bandage,med kit/medkit","med mist,cozy campfire,campfire","bandage bazooka","",""]);
+H("i","Name a shield-only item in Fortnite",["small shield potion/mini shield,shield potion","shield keg","","",""]);
+H("i","Name a limited-time mode (LTM) in Fortnite",["50v50,team rumble,playground","solid gold,score royale,sniper shootout,getaway,blitz","close encounters,disco domination,air royale","",""]);
+H("i","Name a Fortnite season title",["top secret,splash,nexus war,zero point","primal,invasion,cubed,flipped,resistance","vibin',paradise,underground,myths & mortals,wrecked","",""]);
+H("c","Name a Chapter 1 Battle Pass skin",["black knight,renegade raider,skull trooper","sparkle specialist,omega,carbide,ragnarok,drift,raven","dire","",""]);
+// ---- generated "starts with" prompts from the lists above ----
+(function(){
+ const nk=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
+ const CAT={w:["weapon",0],m:["location",0],x:["collab character",0],s:["Fortnite skin",0],e:["emote",0],u:["lobby music track",0]};
+ const SRC={s:[2,53+0],e:[4],u:[7]};
+ const src=c=>SRC[c]||P.map((_,i)=>i).filter(i=>TG[i]===c);
+ const quota={w:12,m:12,x:8,s:6,e:4,u:4};
+ const out=[];
+ for(const c of Object.keys(CAT)){
+  const by={},seen={};
+  src(c).forEach(pi=>P[pi].t.forEach((str,ti)=>str.split(",").forEach(g=>{
+   const al=g.trim().split("/");const k=nk(al[0]);if(!k||seen[k])return;seen[k]=1;
+   let w=al[0].trim().toLowerCase().replace(/^the\s+/,"");const L=(w.match(/[a-z0-9]/)||[""])[0].toUpperCase();if(!L)return;
+   (by[L]=by[L]||[[],[],[],[],[]])[ti].push(g.trim());
+  })));
+  Object.keys(by).map(L=>[L,by[L].reduce((a,b)=>a+b.length,0)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,quota[c]).forEach(([L])=>{
+   out.push({g:"l",q:"Name "+(/^[aeiou]/i.test(CAT[c][0])?"an ":"a ")+CAT[c][0]+" starting with "+L,t:by[L].map(a=>a.join(","))});
+  });
+ }
+ out.forEach(o=>{TG.push("l");P.push({q:o.q,t:o.t})});
+})();
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+const IDX=P.map(p=>{const m={};p.t.forEach((s,i)=>s.split(",").forEach(n=>n.split("/").forEach(a=>{const k=norm(a);if(k&&!(k in m))m[k]=i})));return m});
+const DISP=P.map(p=>{const m={};p.t.forEach(s=>s.split(",").forEach(n=>{const al=n.split("/").map(x=>x.trim());al.forEach(a=>{const k=norm(a);if(k&&!(k in m))m[k]=al[0]})}));return m});
+const title=w=>w.replace(/\b([a-z])/g,c=>c.toUpperCase());
+function suggest(pi,raw){const k=norm(raw);if(k.length<3)return null;const m=IDX[pi];if(k in m)return null;let best=null,bd=9;
+ for(const x in m){if(x.length<4)continue;const d=lev(k,x);const lim=x.length>=8?2:1;if(d<=lim&&d<bd){bd=d;best=x}}
+ return best?{k:best,name:title(DISP[pi][best])}:null}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+function match(pi,raw){const k=norm(raw);if(!k)return null;const m=IDX[pi];if(k in m)return {k,tier:m[k]};
+ if(k.length>=6)for(const x in m)if(x.length>=6&&lev(k,x)<=1)return {k:x,tier:m[x]};return {k,tier:null}}
+
+const idxOf=g=>P.map((_,i)=>i).filter(i=>g.includes(TG[i]));
+const PACKS={"Weapons":idxOf("w"),"Map":idxOf("m"),"Collabs":idxOf("x"),"Cosmetics":idxOf("c"),"Items & world":idxOf("i"),"Letter challenge":idxOf("l"),"Hard mode":[9,10,11,12,13,14,15,16,22,23,24,25,26,28,29].concat(idxOf("l")),"Everything":P.map((_,i)=>i)};
+const TODAY=new Date().toISOString().slice(0,10);
+function rng(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const dailyOrder=d=>shuf(P.map((_,i)=>i),rng(d)).slice(0,7);
+let ORDER=[],db=null,crowd={},state={},label="Daily dive",view="daily",ST={games:0,best:0,total:0,theme:"",done:"",doneScore:0};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem("fz_stats")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("fz_stats",JSON.stringify(ST))}catch(e){}};
+if(ST.theme)document.documentElement.dataset.theme=ST.theme;
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=async()=>{const snap=await Promise.race([db.collection("fz").get(),new Promise((_,r)=>setTimeout(r,10000))]);crowd={};snap.docs.forEach(d=>{crowd[d.id]=d.data()||{}})};
+async function initDb(){try{const c=await claude.use("db");if(!c)return;db=c;await load()}catch(e){}}
+function adjust(pi,k,tier){const tot=(crowd["t_"+pi]||{}).n||0;if(tot<30)return {tier,note:""};
+ const n=((crowd["a_"+pi+"_"+k]||{}).n)||0,sh=n/tot;
+ if(tier===null){if(n>=5)return {tier:sh<0.03?2:1,note:"Added by players"};return {tier:null,note:""}}
+ if(sh<0.03&&tier<4)return {tier:tier+1,note:"Players rarely pick this: +1 tier"};
+ if(sh>0.25&&tier>0)return {tier:tier-1,note:"Players often pick this: −1 tier"};
+ return {tier,note:""}}
+async function record(pi,k,name){if(!db)return;try{for(const [id,extra] of [["a_"+pi+"_"+k,{name}],["t_"+pi,{}]]){const r=db.collection("fz").doc(id);const s=await r.get();const n=(s.exists?(s.data().n||0):0)+1;await r.set({n,...extra})}}catch(e){}}
+
+const NAV=[["daily","Daily dive"],["unl","∞ Unlimited"],["packs","Themed packs"],["arch","Archive"],["me","My Fortnition"],["fr","Friends"],["faq","FAQ"],["set","Settings"]];
+function nav(){$("#nav").innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${n[0]===view?"on":""}">${n[1]}</button>`).join("");
+ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{clearInterval(state.timer);go(b.dataset.v)})}
+function go(v){view=v;nav();({daily:()=>intro(dailyOrder(TODAY),"Daily dive · "+TODAY),unl:()=>intro(shuf(P.map((_,i)=>i),Math.random).slice(0,7),"Unlimited"),packs:packs,arch:arch,me:me,fr:fr,faq:faq,set:set})[v]()}
+function packs(){app.innerHTML=`<h1 class="logo">Themed packs</h1><p class="sub">Pick a pack. Hard mode has the narrow questions and the starts-with challenges.</p>`+Object.keys(PACKS).map(k=>`<button class="pk" data-k="${esc(k)}">${esc(k)} · ${Math.min(7,PACKS[k].length)} questions</button>`).join("");
+ document.querySelectorAll(".pk").forEach(b=>b.onclick=()=>intro(shuf(PACKS[b.dataset.k],Math.random).slice(0,7),b.dataset.k))}
+function arch(){const ds=[];for(let i=1;i<=14;i++)ds.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10));
+ app.innerHTML=`<h1 class="logo">Archive</h1><p class="sub">Replay a previous day.</p>`+ds.map(d=>`<button class="pk" data-d="${d}">${d}</button>`).join("");
+ document.querySelectorAll(".pk").forEach(b=>b.onclick=()=>intro(dailyOrder(b.dataset.d),"Archive · "+b.dataset.d))}
+function me(){app.innerHTML=`<h1 class="logo">My Fortnition</h1><div class="card"><div class="row"><span>Games played</span><b>${ST.games}</b></div><div class="row"><span>Best dive</span><b>${ST.best*10} m</b></div><div class="row"><span>Average dive</span><b>${ST.games?Math.round(ST.total*10/ST.games):0} m</b></div></div><p class="sub">Stats are saved in this browser only.</p>`}
+function fr(){app.innerHTML=`<h1 class="logo">Friends</h1><p class="sub">Everyone gets the same 7 daily questions. Send the link and compare depths.</p><button id="inv">Invite a friend</button>`;
+ $("#inv").onclick=async()=>{const t="Can you dive deeper than me in Fortnition? "+location.href;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$("#inv").textContent="Link copied"}}catch(e){}}}
+function faq(){app.innerHTML=`<h1 class="logo">FAQ</h1><div class="card"><p class="fq"><b>How does scoring work?</b><br>Not in-game rarity: the more niche or older your answer, the more points. A Rusty Can beats a golden SCAR.</p><p class="fq"><b>Why was my answer not recognized?</b><br>It may be missing from the list. It is saved, and if enough players enter it, it gets added.</p><p class="fq"><b>Does it change over time?</b><br>Yes. Rarely chosen answers move up a tier, popular ones move down, once enough players have answered.</p><p class="fq"><b>Is this official?</b><br>No. Fortnition is an unofficial fan game, not affiliated with Epic Games or krillion.io.</p></div>`}
+function set(){const cur=document.documentElement.dataset.theme||"auto";app.innerHTML=`<h1 class="logo">Settings</h1><p class="sub">Theme: ${cur}</p><button class="pk" data-t="light">Light</button><button class="pk" data-t="dark">Dark</button><button class="pk" data-t="">Auto</button><button class="pk g" id="rs">Reset my stats</button>`;
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ST.theme=b.dataset.t;if(ST.theme)document.documentElement.dataset.theme=ST.theme;else delete document.documentElement.dataset.theme;save();set()});
+ $("#rs").onclick=()=>{ST.games=ST.best=ST.total=0;save();$("#rs").textContent="Stats reset"}}
+
+function intro(order,lab){ORDER=order;label=lab;state={i:0,pts:0,log:[],left:25,timer:null,phase:"intro"};
+ app.innerHTML=`<h1 class="logo">Fortnition</h1><p class="sub">${esc(lab)}. ${ORDER.length} questions, 25 seconds each. The more niche or older your answer, the deeper you dive. A <b>Rusty Can</b> is rarer than a golden SCAR.</p>
+ <div class="card">${TIERS.map((t,i)=>`<div class="row"><span class="t${i}"><b>${t[0]}</b></span><span>${t[1]} points</span></div>`).join("")}</div>
+ <p class="sub">The game learns from players: rarely chosen answers become rarer, popular ones more common, and new answers that enough people enter get added.</p>
+ <button id="go">Jump from the bus</button>`;$("#go").onclick=ask}
+function ask(){state.phase="ask";state.left=25;const pi=ORDER[state.i];
+ app.innerHTML=`<div class="meta"><span>Question ${state.i+1} / ${ORDER.length}</span><span>${state.pts} pt</span></div>
+ <div class="card"><div class="meta"><span>Time</span><span id="tl">25s</span></div><div class="bar"><i id="tb"></i></div>
+ <div class="q">${esc(P[pi].q)}</div><div id="dym" class="dym"></div><input id="ans" autocomplete="off" autocapitalize="off" placeholder="Type your answer…"><button id="ok">Lock in</button></div>`;
+ const inp=$("#ans");inp.focus();state.sug=null;inp.addEventListener("keydown",e=>{if(e.key==="Enter")trySubmit()});inp.addEventListener("input",()=>{state.sug=null;$("#dym").innerHTML=""});$("#ok").onclick=trySubmit;
+ clearInterval(state.timer);requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$("#tb");if(b)b.style.width="0%"}));
+ state.timer=setInterval(()=>{state.left--;const t=$("#tl");if(t)t.textContent=state.left+"s";if(state.left<=0)submit()},1000)}
+function trySubmit(){if(state.phase!=="ask")return;const inp=$("#ans"),raw=inp.value,pi=ORDER[state.i];
+ if(state.sug&&state.sug.raw===raw){inp.value=state.sug.name;state.sug=null;submit();return}
+ const sg=suggest(pi,raw);
+ if(sg){state.sug={raw,name:sg.name};$("#dym").innerHTML='Did you mean: <b>'+esc(sg.name)+'</b>? Press Enter to use it.<a id="keep">keep mine</a>';$("#keep").onclick=()=>{state.sug=null;submit()};return}
+ submit()}
+function submit(){if(state.phase!=="ask")return;state.phase="res";clearInterval(state.timer);
+ const raw=($("#ans")||{}).value||"",pi=ORDER[state.i],m=match(pi,raw);let tier=null,note="",k="";
+ if(m){k=m.k;const a=adjust(pi,k,m.tier);tier=a.tier;note=a.note}
+ const pts=tier===null?0:TIERS[tier][1];state.pts+=pts;state.log.push({pi,raw:raw.trim(),tier,pts});
+ if(m&&k)record(pi,k,raw.trim().slice(0,40));
+ const last=state.i===ORDER.length-1;
+ app.innerHTML=`<div class="meta"><span>Question ${state.i+1} / ${ORDER.length}</span><span>${state.pts} pt</span></div>
+ <div class="card"><div class="q">${esc(P[pi].q)}</div><p>Your answer: <b>${esc(raw.trim()||"(empty)")}</b></p>
+ <div class="res ${tier===null?"t0":"t"+tier}">${tier===null?(raw.trim()?"Not recognized · 0 pt":"Too late · 0 pt"):TIERS[tier][0]+" · +"+pts+" pt"}</div>
+ <p><small>${tier===null&&raw.trim()?"Saved. If enough players enter the same thing, it gets added.":esc(note)}</small></p>
+ <button id="nx">${last?"See your depth":"Next"}</button></div>`;
+ $("#nx").onclick=()=>{if(last)end();else{state.i++;ask()}}}
+async function end(){const m=state.pts*10;const rank=m>=5500?"Legendary depth":m>=3500?"Epic depth":m>=2000?"Rare depth":m>=1000?"Uncommon depth":"Shallow water";
+ ST.games++;ST.total+=state.pts;ST.best=Math.max(ST.best,state.pts);save();
+ if(db)try{await load()}catch(e){}
+ let chartHtml="";
+ if(view==="daily"){
+  const NB=15;let dist=null,mine=state.pts;
+  if(db)try{const r=db.collection("fz").doc("s_"+TODAY);const sn=await r.get();let d=sn.exists?sn.data():{n:0,b:[]};let b=(d.b||[]).slice();while(b.length<NB)b.push(0);
+   if(ST.done!==TODAY){b[Math.min(NB-1,Math.floor(state.pts/50))]++;d={n:(d.n||0)+1,b};await r.set(d);ST.done=TODAY;ST.doneScore=state.pts;save()}else mine=ST.doneScore;
+   dist={n:d.n||b.reduce((x,y)=>x+y,0),b}}catch(e){}
+  if(dist&&dist.n>0){const bi=Math.min(NB-1,Math.floor(mine/50)),m=Math.max(1,...dist.b),W=300,H=110,bw=W/NB;
+   const below=dist.b.slice(0,bi).reduce((x,y)=>x+y,0),pct=Math.round(100*(below+dist.b[bi]/2)/dist.n);
+   chartHtml=`<div class="card"><h3>Today's scores (${dist.n} player${dist.n===1?"":"s"})</h3><p style="margin:0 0 6px"><b>You scored higher than ${pct}% of players today.</b></p><svg viewBox="0 0 320 150" style="width:100%;color:var(--tx)"><g transform="translate(10,10)">`+dist.b.map((v,i)=>{const h=Math.round(v/m*H);return `<rect x="${i*bw+2}" y="${H-h}" width="${bw-4}" height="${h}" fill="${i===bi?"#ffd100":"#8f6bff"}" stroke="${i===bi?"#000":"none"}" stroke-width="2"/>`}).join("")+`<text x="${bi*bw+bw/2}" y="${H+14}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">You</text><text x="0" y="${H+30}" font-size="9" fill="currentColor">0 m</text><text x="${W}" y="${H+30}" text-anchor="end" font-size="9" fill="currentColor">7000 m</text></g></svg></div>`}
+  else chartHtml=`<div class="card"><h3>Today's scores</h3><small>No score data yet. Share the link so others can join in.</small></div>`}
+ else chartHtml=`<div class="card"><small>The score chart is only for the Daily dive.</small></div>`;
+ const top=ORDER.map(pi=>{const tot=(crowd["t_"+pi]||{}).n||0;const a=Object.keys(crowd).filter(id=>id.startsWith("a_"+pi+"_")).map(id=>crowd[id]).sort((x,y)=>(y.n||0)-(x.n||0)).slice(0,3);
+  return `<div class="card"><h3>${esc(P[pi].q)}</h3>${a.length?a.map(x=>`<div class="row"><span>${esc(x.name||"?")}</span><span>${Math.round(100*(x.n||0)/Math.max(tot,1))}% · ${x.n}×</span></div>`).join(""):"<small>No player data yet. Share the link!</small>"}</div>`}).join("");
+ app.innerHTML=`<h1 class="logo">You dove ${m} m</h1><p class="sub">${esc(label)} · ${rank}</p><div class="depth">${m} m</div>
+ <div class="card">${state.log.map(l=>`<div class="row"><span>${esc(l.raw||"(empty)")}</span><span class="${l.tier===null?"t0":"t"+l.tier}">${l.tier===null?"–":TIERS[l.tier][0]} · ${l.pts}</span></div>`).join("")}</div>
+ ${chartHtml}<button id="sh">Share your score</button><button class="g" id="again">Play again</button>
+ <h1 class="logo" style="font-size:26px;margin:24px 0 10px">Top answers</h1>${top}`;
+ $("#again").onclick=()=>go(view==="packs"||view==="arch"?view:view);$("#sh").onclick=async()=>{const t="Fortnition · "+label+": "+m+" meters ("+state.pts+" pt). Can you dive deeper? "+location.href;
+  try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$("#sh").textContent="Copied"}}catch(e){}}}
+go("daily");initDb();
+</script></body></html>
