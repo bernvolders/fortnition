@@ -1,0 +1,31 @@
+
+name: New Fortnite Answer
+description: Suggest a new answer for Fortnition
+title: "[Answer Suggestion] "
+labels: ["answer-suggestion"]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Which question?
+      description: Which Fortnition question is this answer for?
+      placeholder: Name a Fortnite skin
+    validations:
+      required: true
+
+  - type: input
+    id: answer
+    attributes:
+      label: Suggested answer
+      description: What answer should be added?
+      placeholder: Example: Shadow Midas
+    validations:
+      required: true
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Additional information
+      description: Why should this answer be accepted?
+    validations:
+      required: false
